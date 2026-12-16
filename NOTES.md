@@ -3,8 +3,8 @@
 Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-5 and 8 of 10 are done and pushed to GitHub (private repo). The map runs locally,
-with a headline number and a timeline. Step 6 waits for ISO-NE's permission.
+Steps 1-5, 8 and 9 of 10 are done and pushed to GitHub (private repo). The map runs locally,
+with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's permission.
 
 | Step | What | Status |
 |---|---|---|
@@ -16,8 +16,8 @@ with a headline number and a timeline. Step 6 waits for ISO-NE's permission.
 | 6 | Publish to GitHub Pages | Waiting for ISO-NE's reply. Repo must be public (free plan) |
 | 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
 | 8 | Headline number and time scrubber with temperature | Done |
-| 9 | Flow animation | **Next** |
-| 10 | Polish: phone layout, colorblind-safe colors, README | |
+| 9 | Flow animation | Done |
+| 10 | Polish: phone layout, colorblind-safe colors, README | **Next** |
 
 ## Design choices
 - Main story: this winter, with last winter as context.
@@ -27,6 +27,8 @@ with a headline number and a timeline. Step 6 waits for ISO-NE's permission.
 - Each line is a pipe: solid width = flow, faint outline = that hour's limit.
 - New York's and New Brunswick's totals are drawn on one main line each
   (set in `site/data/interfaces.json`), because ISO-NE doesn't split them by line.
+- Arrows all move at one speed: they show direction only. They start paused when a device
+  is set to reduce motion (David's PC is: Windows animation effects are off).
 - Background map: OpenFreeMap (no key). MapLibre is pinned to 5.24.2, because version 6
   no longer loads with a plain script tag.
 
@@ -79,4 +81,4 @@ with a headline number and a timeline. Step 6 waits for ISO-NE's permission.
 - [ ] After they agree, make the repo public (step 6).
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md and start step 9."
+Open Claude Code in this folder and say: "Read NOTES.md and start step 10."

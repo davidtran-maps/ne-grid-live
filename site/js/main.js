@@ -4,6 +4,7 @@
 //   ?hour=2026-01-25T17:00Z
 
 import { createMap, showFlows } from "./map.js";
+import { createAnimation } from "./animation.js";
 import { createScrubber } from "./scrubber.js";
 
 const FIRST_MONTH = "2026-01"; // NECEC started on January 16, 2026
@@ -108,6 +109,22 @@ function fillTable(lines) {
   }
 }
 
+// Let people pause the arrows. They start paused for anyone whose device is set
+// to reduce motion.
+function setUpMotionButton(animation) {
+  const button = document.getElementById("motion");
+  let moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function update() {
+    animation.setRunning(moving);
+    button.textContent = moving ? "Pause arrows" : "Move arrows";
+  }
+  button.addEventListener("click", () => {
+    moving = !moving;
+    update();
+  });
+  update();
+}
+
 async function main() {
   // Load everything at the same time, which is faster than one by one.
   const [interfaces, routes, history, limits, weather] = await Promise.all([
@@ -130,6 +147,8 @@ async function main() {
   }
 
   const map = await createMap("map", routes, interfaces);
+  const animation = createAnimation(map, routes);
+  setUpMotionButton(animation);
 
   let linkTimer;
   function showHour(hour) {
@@ -141,6 +160,7 @@ async function main() {
       temperature === undefined ? "" : `${Math.round(temperature)}°F in Boston`;
     fillTable(lines);
     showFlows(map, routes, lines);
+    animation.show(lines);
 
     // Keep the address up to date so it can be shared. The short wait is
     // there because browsers object to many changes while dragging.

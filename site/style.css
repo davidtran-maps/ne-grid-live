@@ -18,6 +18,7 @@ body {
 }
 
 #map { position: absolute; inset: 0; }
+#arrows { position: absolute; top: 0; left: 0; pointer-events: none; }
 
 #panel {
   position: absolute;
@@ -69,7 +70,7 @@ th { color: var(--muted); font-weight: normal; }
   background: var(--panel);
   border-radius: 8px;
 }
-#controls { display: flex; gap: 6px; margin-bottom: 8px; }
+#controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 button, select {
   padding: 4px 10px;
   color: var(--text);

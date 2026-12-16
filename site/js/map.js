@@ -12,6 +12,11 @@ const LIMIT_COLORS = { import: "#182c44", export: "#462615", idle: "#2c2c2c" };
 const PIXELS_PER_MW = 0.012; // 1,000 MW is 12 pixels wide
 const THIN = 1.5;            // the thinnest line we draw, in pixels
 
+// How wide to draw a flow, in pixels.
+export function flowWidth(flow) {
+  return Math.max(THIN, Math.abs(flow) * PIXELS_PER_MW);
+}
+
 // Which side of its anchor point a label sits on, in MapLibre's terms.
 const ANCHORS = { right: "left", left: "right", above: "bottom" };
 
@@ -26,7 +31,7 @@ export async function createMap(container, routes, interfaces) {
     fitBoundsOptions: {
       // Leave room for the panel (left, or top on phones) and the timeline.
       padding: phone
-        ? { top: 250, right: 10, bottom: 190, left: 10 }
+        ? { top: 282, right: 10, bottom: 242, left: 10 }
         : { top: 30, right: 30, bottom: 240, left: 320 },
     },
     attributionControl: {
@@ -90,7 +95,7 @@ export function showFlows(map, routes, lines) {
     map.setFeatureState({ source: "lines", id: index }, {
       color: COLORS[state],
       limitColor: LIMIT_COLORS[state],
-      flowWidth: isMain ? Math.max(THIN, Math.abs(flow) * PIXELS_PER_MW) : THIN,
+      flowWidth: isMain ? flowWidth(flow) : THIN,
       limitWidth: isMain ? (line.limit ?? 0) * PIXELS_PER_MW : 0,
       title: line.label,
       summary: describeFlow(line).join(", "),

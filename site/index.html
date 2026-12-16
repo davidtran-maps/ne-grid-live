@@ -26,7 +26,8 @@
       <li><span class="swatch export"></span> Out of New England</li>
       <li><span class="swatch idle"></span> No flow</li>
     </ul>
-    <p class="note">Solid width is the flow. The faint outline is that hour's limit.</p>
+    <p class="note">Solid width is the flow, and the faint outline is
+    that hour's limit. Arrows show direction, not speed.</p>
 
     <details>
       <summary>Show as a table</summary>
@@ -41,7 +42,7 @@
       <p class="note">Flows are ISO New England's hourly actual scheduled interchange,
       and limits are its total transfer capability. ISO-NE reports one total for New
       York's seven overland lines and one for New Brunswick's two. Each total is drawn
-      on a single line, and the others appear as thin lines. Temperature is a
+      on a single line, and the others appear as thin lines without arrows. Temperature is a
       weather-model estimate for Boston.</p>
     </details>
   </section>
@@ -53,6 +54,7 @@
       <button id="next" aria-label="Next month">›</button>
       <button data-hour="2026-01-25T17:00Z">January storm</button>
       <button id="latest">Latest hour</button>
+      <button id="motion">Pause arrows</button>
     </div>
     <!-- The slider lies on top of both charts. scrubber.js draws the charts. -->
     <div id="track">
