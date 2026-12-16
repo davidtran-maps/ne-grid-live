@@ -14,8 +14,9 @@ Stack/constraints:
 - Python fetch script run by a scheduled GitHub Actions job; commits JSON snapshots.
 - Data: ISO-NE public interchange CSVs (hourly history + 5-min, per interface, no
   account, but needs cookies from the report page) as primary. Upgrade path: ISO-NE
-  web services (needs account). Cross-check/fallback: EIA API v2 electricity/rto
-  interchange (by neighbor BA, so Québec is one total, ~2 day lag).
+  web services (needs account). Cross-check: EIA API v2 electricity/rto interchange
+  (by neighbor BA, ~2 day lag, hours labeled by END time). EIA's Québec number
+  leaves out NECEC, so never use it as the Québec total.
 - Weather: Open-Meteo hourly temperature (no key).
 - Line geometry from HIFLD transmission lines; NECEC is newer than HIFLD's copy, so
   its route comes from OpenStreetMap or the Maine permit maps.
