@@ -20,6 +20,12 @@ export function flowWidth(flow) {
 // Which side of its anchor point a label sits on, in MapLibre's terms.
 const ANCHORS = { right: "left", left: "right", above: "bottom" };
 
+// Background place names that sit behind our own labels, so we hide them.
+const HIDDEN_PLACES = [
+  "Montreal", "Longueuil", "Laval", "Albany", "Schenectady", "Bangor",
+  "Bridgeport", "New Haven", "Concord", "New Hampshire", "New Brunswick",
+];
+
 // Create the map and wait until it's ready. Returns the map.
 export async function createMap(container, routes, interfaces) {
   const phone = window.innerWidth <= 640;
@@ -57,6 +63,12 @@ export async function createMap(container, routes, interfaces) {
     if (/highway|road|railway|aeroway|building|suburb|village|place_other/.test(layer.id)) {
       map.setLayoutProperty(layer.id, "visibility", "none");
     }
+  }
+
+  for (const id of ["place_city", "place_city_large", "place_state"]) {
+    const name = ["coalesce", ["get", "name_en"], ["get", "name"]];
+    const keep = ["!", ["in", name, ["literal", HIDDEN_PLACES]]];
+    map.setFilter(id, ["all", map.getFilter(id), keep]);
   }
 
   // Draw all the layers once. showFlows() sets the widths and colors.

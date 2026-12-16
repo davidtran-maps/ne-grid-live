@@ -3,7 +3,7 @@
 Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-5, 8 and 9 of 10 are done and pushed to GitHub (private repo). The map runs locally,
+Steps 1-5 and 8-10 are done and pushed to GitHub (private repo). The map runs locally,
 with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's permission.
 
 | Step | What | Status |
@@ -17,7 +17,7 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
 | 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
 | 8 | Headline number and time scrubber with temperature | Done |
 | 9 | Flow animation | Done |
-| 10 | Polish: phone layout, colorblind-safe colors, README | **Next** |
+| 10 | Polish: phone layout, colorblind-safe colors, README | Done. Firefox, Safari and a real phone are untested |
 
 ## Design choices
 - Main story: this winter, with last winter as context.
@@ -37,6 +37,7 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
     python scripts/fetch_weather.py 2026-01-16 2026-12-15
     python scripts/fetch_limits.py 2026-01-16 2026-12-15
     python scripts/check_eia.py                            # missing hours + EIA comparison
+    python scripts/summarize.py                            # the numbers in README.md
     python scripts/build_lines.py                          # rebuild the routes (rarely needed)
     python -m pytest
     python -m http.server 8000 --directory site            # then open http://localhost:8000
@@ -46,6 +47,9 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
 - NECEC averaged about 946 MW coming in. Phase II averaged about 66 MW going out.
 - Québec was a net supplier on 10 of the 12 coldest days (by average Boston
   temperature). The exceptions were January 25 and 26, around Winter Storm Fern.
+- Québec was also a net supplier on 19 of the 20 coldest nights (6 p.m. to 6 a.m.).
+- New England was a net exporter to Québec in 690 hours (8.6%), mostly in April and
+  November. NECEC was at zero in 677 of them.
 - January 25: NECEC brought in 700 MWh while Phase II sent out 13,116 MWh.
 - EIA's Québec number leaves out NECEC. It matches Phase II + Highgate to within
   about 11 MW per hour. Good README material.
@@ -81,4 +85,4 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
 - [ ] After they agree, make the repo public (step 6).
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md and start step 10."
+Open Claude Code in this folder and say: "Read NOTES.md. ISO-NE replied, and they said..."
