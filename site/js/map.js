@@ -16,7 +16,7 @@ const THIN = 1.5;            // the thinnest line we draw, in pixels
 const ANCHORS = { right: "left", left: "right", above: "bottom" };
 
 // Create the map and wait until it's ready. Returns the map.
-export async function createMap(container, routes) {
+export async function createMap(container, routes, interfaces) {
   const phone = window.innerWidth <= 640;
   const map = new maplibregl.Map({
     container,
@@ -24,10 +24,10 @@ export async function createMap(container, routes) {
     // Phones need extra room on the left for the New York labels.
     bounds: phone ? [[-76.4, 40.8], [-66.2, 46.4]] : [[-74.6, 40.8], [-66.4, 46.4]],
     fitBoundsOptions: {
-      // Leave room for the panel: at the left, or at the bottom on phones.
+      // Leave room for the panel (left, or top on phones) and the timeline.
       padding: phone
-        ? { top: 10, right: 10, bottom: window.innerHeight * 0.42, left: 10 }
-        : { top: 30, right: 30, bottom: 30, left: 320 },
+        ? { top: 250, right: 10, bottom: 190, left: 10 }
+        : { top: 30, right: 30, bottom: 240, left: 320 },
     },
     attributionControl: {
       compact: phone, // on phones, the credits fold into a small button
@@ -38,6 +38,15 @@ export async function createMap(container, routes) {
   // Wait for the map's design, but not its background tiles, which can be slow.
   await map.once("style.load");
 
+  // On phones, show the credits for 6 seconds, then fold them into the "i" button.
+  if (phone) {
+    setTimeout(() => {
+      const credits = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+      credits.classList.remove("maplibregl-compact-show");
+      credits.removeAttribute("open");
+    }, 6000);
+  }
+
   // Hide roads, railways and small places, so the power lines stand out.
   for (const layer of map.getStyle().layers) {
     if (/highway|road|railway|aeroway|building|suburb|village|place_other/.test(layer.id)) {
@@ -46,49 +55,55 @@ export async function createMap(container, routes) {
   }
 
   // Draw all the layers once. showFlows() sets the widths and colors.
-  map.addSource("lines", { type: "geojson", data: routes });
+  // Each line's values for the hour are kept in its "feature state". The second
+  // value in each "coalesce" below is used until the first hour is shown.
+  map.addSource("lines", { type: "geojson", data: routes, generateId: true });
+  const state = (name, start) => ["coalesce", ["feature-state", name], start];
   const round = { "line-cap": "round", "line-join": "round" };
   map.addLayer({
     id: "limit", type: "line", source: "lines", layout: round,
-    paint: { "line-color": ["get", "limitColor"], "line-width": ["get", "limitWidth"] },
+    paint: { "line-color": state("limitColor", LIMIT_COLORS.idle), "line-width": state("limitWidth", 0) },
   });
   map.addLayer({
     id: "flow", type: "line", source: "lines", layout: round,
-    paint: { "line-color": ["get", "color"], "line-width": ["get", "flowWidth"] },
+    paint: { "line-color": state("color", COLORS.idle), "line-width": state("flowWidth", THIN) },
   });
   // An invisible wide line makes thin lines easier to point at.
   map.addLayer({
     id: "hover", type: "line", source: "lines",
     paint: { "line-color": "#000", "line-width": 20, "line-opacity": 0 },
   });
+  addLabels(map, interfaces);
   addPopup(map);
   return map;
 }
 
 // Show one hour. "lines" holds the flow and limit for each interface.
+// This only changes widths, colors and text, so it's fast enough for dragging.
 export function showFlows(map, routes, lines) {
-  const features = routes.features.map((feature) => {
+  routes.features.forEach((feature, index) => {
     const line = lines[feature.properties.interface];
     const flow = line.flow ?? 0;
     const state = flow > 0 ? "import" : flow < 0 ? "export" : "idle";
     // When ISO-NE reports one total for several lines, only the main one shows it.
     const isMain = feature.properties.name === line.main_line;
-    return {
-      ...feature,
-      properties: {
-        ...feature.properties,
-        color: COLORS[state],
-        limitColor: LIMIT_COLORS[state],
-        flowWidth: isMain ? Math.max(THIN, Math.abs(flow) * PIXELS_PER_MW) : THIN,
-        limitWidth: isMain ? (line.limit ?? 0) * PIXELS_PER_MW : 0,
-        title: line.label,
-        summary: describeFlow(line).join(", "),
-        note: line.note ?? "",
-      },
-    };
+    map.setFeatureState({ source: "lines", id: index }, {
+      color: COLORS[state],
+      limitColor: LIMIT_COLORS[state],
+      flowWidth: isMain ? Math.max(THIN, Math.abs(flow) * PIXELS_PER_MW) : THIN,
+      limitWidth: isMain ? (line.limit ?? 0) * PIXELS_PER_MW : 0,
+      title: line.label,
+      summary: describeFlow(line).join(", "),
+      note: line.note ?? "",
+    });
   });
-  map.getSource("lines").setData({ type: "FeatureCollection", features });
-  drawLabels(map, lines);
+  for (const [id, element] of Object.entries(labelText)) {
+    element.replaceChildren(...describeFlow(lines[id]).map((text) => {
+      const row = document.createElement("div");
+      row.textContent = text;
+      return row;
+    }));
+  }
 }
 
 // Describe a line in words, such as ["1,091 MW in", "87% of limit"].
@@ -102,35 +117,31 @@ function describeFlow(line) {
   return [text, `${Math.round((Math.abs(line.flow) / line.limit) * 100)}% of limit`];
 }
 
-// Put a text label beside each intertie.
-let labels = [];
-function drawLabels(map, lines) {
-  for (const label of labels) label.remove();
-  labels = Object.values(lines).map((line) => {
+// Put a text label beside each intertie. showFlows() fills in the numbers.
+const labelText = {}; // interface -> the element that holds its numbers
+function addLabels(map, interfaces) {
+  for (const [id, line] of Object.entries(interfaces)) {
     const element = document.createElement("div");
     element.className = "line-label";
     const name = document.createElement("strong");
     name.textContent = line.label;
-    element.append(name);
-    for (const text of describeFlow(line)) {
-      const row = document.createElement("div");
-      row.textContent = text;
-      element.append(row);
-    }
-    return new maplibregl.Marker({
+    labelText[id] = document.createElement("div");
+    element.append(name, labelText[id]);
+    new maplibregl.Marker({
       element,
       anchor: ANCHORS[line.label_side],
       offset: line.label_side === "left" ? [-12, 0]
         : line.label_side === "right" ? [12, 0] : [0, -8],
     }).setLngLat(line.label_at).addTo(map);
-  });
+  }
 }
 
 // Show details when pointing at (or tapping) a line.
 function addPopup(map) {
   const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false });
   function show(event) {
-    const p = event.features[0].properties;
+    // Properties describe the route, and state describes the hour.
+    const p = { ...event.features[0].properties, ...event.features[0].state };
     const box = document.createElement("div");
     const title = document.createElement("strong");
     title.textContent = p.title;

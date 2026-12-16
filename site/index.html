@@ -13,7 +13,11 @@
   <div id="map"></div>
 
   <section id="panel">
-    <h1>Electricity in and out of New England</h1>
+    <h1>Is Canadian hydro reaching New England?</h1>
+    <div id="headline" class="idle">
+      <div id="net">&nbsp;</div>
+      <div id="net-words">&nbsp;</div>
+    </div>
     <p id="time">Loading…</p>
     <p id="temperature"></p>
 
@@ -40,6 +44,29 @@
       on a single line, and the others appear as thin lines. Temperature is a
       weather-model estimate for Boston.</p>
     </details>
+  </section>
+
+  <section id="timeline" aria-label="Timeline">
+    <div id="controls">
+      <button id="previous" aria-label="Previous month">‹</button>
+      <select id="month" aria-label="Month"></select>
+      <button id="next" aria-label="Next month">›</button>
+      <button data-hour="2026-01-25T17:00Z">January storm</button>
+      <button id="latest">Latest hour</button>
+    </div>
+    <!-- The slider lies on top of both charts. scrubber.js draws the charts. -->
+    <div id="track">
+      <p class="chart-name">Net flow from Québec</p>
+      <svg id="flow-chart" preserveAspectRatio="none" aria-hidden="true">
+        <path id="imports"/><path id="exports"/><path id="zero"/>
+      </svg>
+      <p class="chart-name">Boston temperature <span>(dashed line: 32°F)</span></p>
+      <svg id="temp-chart" preserveAspectRatio="none" aria-hidden="true">
+        <path id="freezing"/><path id="temps"/>
+      </svg>
+      <input id="slider" type="range" min="0" max="0" value="0" aria-label="Hour">
+    </div>
+    <div id="days" aria-hidden="true"></div>
   </section>
 
   <!-- MapLibre draws the map. It must load before our own code. -->

@@ -24,14 +24,20 @@ body {
   top: 16px;
   left: 16px;
   width: 290px;
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - 220px); /* stop above the timeline */
   overflow-y: auto;
   padding: 16px;
   background: var(--panel);
   border-radius: 8px;
 }
 
-h1 { margin: 0 0 8px; font-size: 19px; line-height: 1.25; }
+h1 { margin: 0 0 12px; font-size: 16px; line-height: 1.25; }
+
+/* The headline number, with a colored bar that shows the direction */
+#headline { margin-bottom: 12px; padding-left: 12px; border-left: 5px solid var(--idle); }
+#headline.import { border-color: var(--import); }
+#headline.export { border-color: var(--export); }
+#net { font-size: 38px; font-weight: 700; line-height: 1.1; }
 p { margin: 0 0 4px; }
 .note { margin: 8px 0; color: var(--muted); font-size: 13px; }
 
@@ -53,6 +59,76 @@ table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 13px
 th, td { padding: 3px 0; text-align: left; }
 th { color: var(--muted); font-weight: normal; }
 
+/* The timeline along the bottom */
+#timeline {
+  position: absolute;
+  right: 16px;
+  bottom: 32px;
+  left: 16px;
+  padding: 10px 16px 6px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+#controls { display: flex; gap: 6px; margin-bottom: 8px; }
+button, select {
+  padding: 4px 10px;
+  color: var(--text);
+  background: #2a2a2a;
+  border: 1px solid #4a4a4a;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.35; cursor: default; }
+button:focus-visible, select:focus-visible { outline: 2px solid #fff; }
+
+#track { position: relative; }
+#track svg { display: block; width: 100%; }
+#flow-chart { height: 50px; }
+#temp-chart { height: 28px; }
+.chart-name { margin: 0; color: var(--muted); font-size: 11px; line-height: 14px; }
+#imports { fill: var(--import); }
+#exports { fill: var(--export); }
+/* non-scaling-stroke keeps lines even when the chart is stretched */
+#zero, #temps, #freezing { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#zero { stroke: #6a6a6a; }
+#temps { stroke: #d0d0d0; stroke-width: 1.5; }
+#freezing { stroke: #6a6a6a; stroke-dasharray: 4 4; }
+
+/* The slider is see-through except for its handle, a tall white line. */
+#slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  appearance: none;
+  -webkit-appearance: none;
+}
+#slider::-webkit-slider-runnable-track { height: 100%; }
+#slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 3px;
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+#slider::-moz-range-track { height: 100%; background: none; }
+#slider::-moz-range-thumb {
+  width: 3px;
+  height: 100%;
+  background: #fff;
+  border: 0;
+  border-radius: 2px;
+}
+#slider:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+#days { position: relative; height: 15px; color: var(--muted); font-size: 11px; }
+#days span { position: absolute; }
+
 /* Labels on the map */
 .line-label {
   font-size: 13px;
@@ -65,8 +141,13 @@ th { color: var(--muted); font-weight: normal; }
 /* The popup shown when pointing at a line */
 .maplibregl-popup-content { color: #191919; font: 13px/1.4 system-ui, sans-serif; }
 
-/* On phones, the panel moves to the bottom. */
+/* On phones, the panel goes on top and shows less. */
 @media (max-width: 640px) {
-  #panel { top: auto; right: 8px; bottom: 44px; left: 8px; width: auto; max-height: 42vh; }
+  #panel { top: 8px; right: 8px; left: 8px; width: auto; max-height: 50vh; padding: 12px; }
+  #net { font-size: 30px; }
+  #legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: 12px; }
+  #panel > .note { display: none; }
+  #timeline { right: 8px; bottom: 44px; left: 8px; padding: 8px 12px 4px; }
   .line-label { font-size: 11px; }
+  .maplibregl-ctrl-top-right { display: none; } /* pinch to zoom instead */
 }

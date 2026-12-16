@@ -3,8 +3,8 @@
 Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-5 of 10 are done and pushed to GitHub (private repo). The map runs locally and
-shows one hour at a time.
+Steps 1-5 and 8 of 10 are done and pushed to GitHub (private repo). The map runs locally,
+with a headline number and a timeline. Step 6 waits for ISO-NE's permission.
 
 | Step | What | Status |
 |---|---|---|
@@ -13,10 +13,10 @@ shows one hour at a time.
 | 3 | Backfill flows since January 16, add temperatures, compare with EIA | Done, except the full New Brunswick check |
 | 4 | Build the seven line routes (`site/data/lines.geojson`) | Done: 14 lines, since New York has seven AC ties and New Brunswick two |
 | 5 | Static map: width = MW, color = import/export, % of capacity | Done |
-| 6 | Publish to GitHub Pages | **Next.** Repo must be public (free plan) |
+| 6 | Publish to GitHub Pages | Waiting for ISO-NE's reply. Repo must be public (free plan) |
 | 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
-| 8 | Headline number and time scrubber with temperature | |
-| 9 | Flow animation | |
+| 8 | Headline number and time scrubber with temperature | Done |
+| 9 | Flow animation | **Next** |
 | 10 | Polish: phone layout, colorblind-safe colors, README | |
 
 ## Design choices
@@ -79,4 +79,4 @@ shows one hour at a time.
 - [ ] After they agree, make the repo public (step 6).
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md and start step 6."
+Open Claude Code in this folder and say: "Read NOTES.md and start step 9."
