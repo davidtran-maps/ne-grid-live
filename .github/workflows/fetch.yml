@@ -1,0 +1,25 @@
+# Step 2: check that ISO-NE accepts requests from GitHub's servers.
+# Started by hand for now. The schedule and saving to the repo come in step 7.
+name: Fetch flows
+
+on:
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest
+      - name: Fetch a known day (NECEC should total 700 MWh)
+        run: python scripts/fetch_flows.py 2026-01-25
+      - name: Fetch today
+        run: python scripts/fetch_flows.py

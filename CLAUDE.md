@@ -1,0 +1,28 @@
+# NE Grid Flows
+Portfolio project: a live, self-updating map of electricity flowing into and out of
+New England across its interties (Québec: Phase II, Highgate, NECEC; New York;
+New Brunswick). Story: in NECEC's first winter, does Canadian hydro actually show
+up on cold nights, or does New England end up exporting?
+
+Audience: hiring managers for data-viz / GIS / utility analytics roles.
+The map IS the visualization: animated flows along real transmission routes,
+width = MW, color = import vs export, % of line capacity, one headline number,
+and a time scrubber over accumulated history. Not a dashboard.
+
+Stack/constraints:
+- Static site on GitHub Pages, MapLibre GL JS for the map.
+- Python fetch script run by a scheduled GitHub Actions job; commits JSON snapshots.
+- Data: ISO-NE public interchange CSVs (hourly history + 5-min, per interface, no
+  account, but needs cookies from the report page) as primary. Upgrade path: ISO-NE
+  web services (needs account). Cross-check/fallback: EIA API v2 electricity/rto
+  interchange (by neighbor BA, so Québec is one total, ~2 day lag).
+- Weather: Open-Meteo hourly temperature (no key).
+- Line geometry from HIFLD transmission lines; NECEC is newer than HIFLD's copy, so
+  its route comes from OpenStreetMap or the Maine permit maps.
+- Sign rule: positive = import into New England. ISO-NE and EIA use the opposite;
+  flip it once, in Python, when fetching.
+- Store times in UTC; show them in Eastern time.
+- ISO-NE calls these values "actual scheduled interchange"; use that wording on the site.
+- Secrets in GitHub Secrets only.
+- I'm intermediate in Python, beginner in JS. Keep code simple and commented.
+- I'm on Windows. GitHub username: davidtran-maps.

@@ -1,0 +1,10 @@
+# Python leftovers
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Secrets never go in Git
+.env
+
+# Large downloaded source files
+raw/

@@ -1,0 +1,3 @@
+requests
+tzdata   # time zone data, which Windows does not include
+pytest   # only needed to run the tests
