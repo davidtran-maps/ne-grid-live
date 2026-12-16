@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NE Grid Flows</title>
+  <meta name="description" content="Electricity flowing into and out of New England, hour by hour.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="map"></div>
+
+  <section id="panel">
+    <h1>Electricity in and out of New England</h1>
+    <p id="time">Loading…</p>
+    <p id="temperature"></p>
+
+    <ul id="legend">
+      <li><span class="swatch import"></span> Into New England</li>
+      <li><span class="swatch export"></span> Out of New England</li>
+      <li><span class="swatch idle"></span> No flow</li>
+    </ul>
+    <p class="note">Solid width is the flow. The faint outline is that hour's limit.</p>
+
+    <details>
+      <summary>Show as a table</summary>
+      <table>
+        <thead><tr><th>Line</th><th>Flow</th><th>Limit</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>About the data</summary>
+      <p class="note">Flows are ISO New England's hourly actual scheduled interchange,
+      and limits are its total transfer capability. ISO-NE reports one total for New
+      York's seven overland lines and one for New Brunswick's two. Each total is drawn
+      on a single line, and the others appear as thin lines. Temperature is a
+      weather-model estimate for Boston.</p>
+    </details>
+  </section>
+
+  <!-- MapLibre draws the map. It must load before our own code. -->
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -3,7 +3,8 @@
 Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map yet.
+Steps 1-5 of 10 are done and pushed to GitHub (private repo). The map runs locally and
+shows one hour at a time.
 
 | Step | What | Status |
 |---|---|---|
@@ -11,8 +12,8 @@ Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map ye
 | 2 | Run the fetch on GitHub Actions | Done: ISO-NE accepts GitHub's requests |
 | 3 | Backfill flows since January 16, add temperatures, compare with EIA | Done, except the full New Brunswick check |
 | 4 | Build the seven line routes (`site/data/lines.geojson`) | Done: 14 lines, since New York has seven AC ties and New Brunswick two |
-| 5 | Static map: width = MW, color = import/export, % of capacity | **Next** |
-| 6 | Publish to GitHub Pages | Repo must be public (free plan) |
+| 5 | Static map: width = MW, color = import/export, % of capacity | Done |
+| 6 | Publish to GitHub Pages | **Next.** Repo must be public (free plan) |
 | 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
 | 8 | Headline number and time scrubber with temperature | |
 | 9 | Flow animation | |
@@ -23,13 +24,21 @@ Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map ye
 - Headline: net MW from Québec at the selected time.
 - New York is three flows: AC ties combined, Cross Sound Cable, Northport-Norwalk.
 - Refresh about every 30 minutes; keep hourly history.
+- Each line is a pipe: solid width = flow, faint outline = that hour's limit.
+- New York's and New Brunswick's totals are drawn on one main line each
+  (set in `site/data/interfaces.json`), because ISO-NE doesn't split them by line.
+- Background map: OpenFreeMap (no key). MapLibre is pinned to 5.24.2, because version 6
+  no longer loads with a plain script tag.
 
 ## Commands (run from the project root)
     python scripts/fetch_flows.py 2026-01-25               # one day, or give a start and end
     python scripts/fetch_weather.py 2026-01-16 2026-12-15
+    python scripts/fetch_limits.py 2026-01-16 2026-12-15
     python scripts/check_eia.py                            # missing hours + EIA comparison
     python scripts/build_lines.py                          # rebuild the routes (rarely needed)
     python -m pytest
+    python -m http.server 8000 --directory site            # then open http://localhost:8000
+    # One hour, in UTC: http://localhost:8000/?hour=2026-01-25T17:00Z
 
 ## What we found (January 16 to December 15, 2026)
 - NECEC averaged about 946 MW coming in. Phase II averaged about 66 MW going out.
@@ -49,14 +58,12 @@ Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map ye
 - NECEC's route is the December 2020 permit version and starts at the Québec border.
   The two Long Island cables are approximate (3 and 5 points).
 
-## Step 5: what to know
-- Limits come from ISO-NE's Total Transfer Capability report, one CSV per day:
-  https://www.iso-ne.com/transform/csv/totaltransfercapability?start=20260125
-  It needs the same cookies as the flow files, and January 2026 is available.
-- NECEC's import limit is 1,250 MW, which explains the 1,236 MW hour.
-- On the days checked, NECEC's export limit was 0 and Highgate's was 0-100, so Phase II
-  is the main way to send power to Québec (export limit 1,200 MW).
-- Limits can be 0 (Northport on December 15), so handle that before calculating a %.
+## Limits: what to know
+- Limits come from ISO-NE's Total Transfer Capability report, one file per day.
+- NECEC's import limit is usually 1,250 MW, which explains the 1,236 MW hour. In a sample
+  of 26 days its export limit was always 0.
+- Limits drop to 0 during outages. The map then shows "Not available" if nothing flows.
+- Flows are over the posted limit in 35 of about 56,000 readings, so over 100% is possible.
 
 ## Open questions
 - ISO-NE's terms for automated use of the public CSVs: not checked yet.
@@ -68,4 +75,4 @@ Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map ye
 - [ ] Make the repo public by step 6.
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md and start step 5."
+Open Claude Code in this folder and say: "Read NOTES.md and start step 6."

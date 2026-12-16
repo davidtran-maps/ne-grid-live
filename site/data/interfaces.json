@@ -1,0 +1,53 @@
+{
+  "phase2": {
+    "label": "Phase II",
+    "neighbor": "Québec",
+    "main_line": "Phase II (Québec to Sandy Pond)",
+    "label_at": [-71.62, 43.45],
+    "label_side": "right"
+  },
+  "highgate": {
+    "label": "Highgate",
+    "neighbor": "Québec",
+    "main_line": "Highgate",
+    "label_at": [-72.96, 45.13],
+    "label_side": "above"
+  },
+  "necec": {
+    "label": "NECEC",
+    "neighbor": "Québec",
+    "main_line": "New England Clean Energy Connect",
+    "label_at": [-69.83, 45.05],
+    "label_side": "right"
+  },
+  "nb": {
+    "label": "New Brunswick",
+    "neighbor": "New Brunswick",
+    "main_line": "Keswick to Orrington",
+    "label_at": [-67.6, 46.0],
+    "label_side": "above",
+    "note": "2 lines, combined total"
+  },
+  "ny_ac": {
+    "label": "New York",
+    "neighbor": "New York",
+    "main_line": "Alps to Berkshire",
+    "label_at": [-73.55, 42.6],
+    "label_side": "left",
+    "note": "7 lines, combined total"
+  },
+  "northport": {
+    "label": "Northport cable",
+    "neighbor": "New York",
+    "main_line": "Northport to Norwalk",
+    "label_at": [-73.41, 40.98],
+    "label_side": "left"
+  },
+  "cross_sound": {
+    "label": "Cross Sound Cable",
+    "neighbor": "New York",
+    "main_line": "Cross Sound Cable",
+    "label_at": [-72.84, 41.08],
+    "label_side": "right"
+  }
+}
