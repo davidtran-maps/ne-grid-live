@@ -18,8 +18,11 @@ Stack/constraints:
   (by neighbor BA, ~2 day lag, hours labeled by END time). EIA's Québec number
   leaves out NECEC, so never use it as the Québec total.
 - Weather: Open-Meteo hourly temperature (no key).
-- Line geometry from HIFLD transmission lines; NECEC is newer than HIFLD's copy, so
-  its route comes from OpenStreetMap or the Maine permit maps.
+- Line geometry: HIFLD for most lines, MaineGIS for NECEC, OpenStreetMap for the Cross
+  Sound Cable (the site must credit "© OpenStreetMap contributors"). Every line is drawn
+  from outside New England to inside, so imports move forward along it.
+- Line capacity: ISO-NE's public Total Transfer Capability CSVs (hourly import and export
+  limits per interface). Limits change by hour and can be 0, so never divide by them blindly.
 - Sign rule: positive = import into New England. ISO-NE and EIA use the opposite;
   flip it once, in Python, when fetching.
 - Store times in UTC; show them in Eastern time.

@@ -3,15 +3,15 @@
 Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-3 of 10 are done and pushed to GitHub (private repo). There is no map yet.
+Steps 1-4 of 10 are done and pushed to GitHub (private repo). There is no map yet.
 
 | Step | What | Status |
 |---|---|---|
 | 1 | Fetch one day of flows from ISO-NE | Done |
 | 2 | Run the fetch on GitHub Actions | Done: ISO-NE accepts GitHub's requests |
 | 3 | Backfill flows since January 16, add temperatures, compare with EIA | Done, except the full New Brunswick check |
-| 4 | Build the seven line routes (`site/data/lines.geojson`) | **Next** |
-| 5 | Static map: width = MW, color = import/export, % of capacity | |
+| 4 | Build the seven line routes (`site/data/lines.geojson`) | Done: 14 lines, since New York has seven AC ties and New Brunswick two |
+| 5 | Static map: width = MW, color = import/export, % of capacity | **Next** |
 | 6 | Publish to GitHub Pages | Repo must be public (free plan) |
 | 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
 | 8 | Headline number and time scrubber with temperature | |
@@ -28,6 +28,7 @@ Steps 1-3 of 10 are done and pushed to GitHub (private repo). There is no map ye
     python scripts/fetch_flows.py 2026-01-25               # one day, or give a start and end
     python scripts/fetch_weather.py 2026-01-16 2026-12-15
     python scripts/check_eia.py                            # missing hours + EIA comparison
+    python scripts/build_lines.py                          # rebuild the routes (rarely needed)
     python -m pytest
 
 ## What we found (January 16 to December 15, 2026)
@@ -45,17 +46,19 @@ Steps 1-3 of 10 are done and pushed to GitHub (private repo). There is no map ye
 - New Brunswick has only been compared with EIA for January 20-30 (about 12 MW
   typical difference). EIA's shared DEMO_KEY hit its rate limit.
 - Temperatures are weather-model estimates for Boston only.
+- NECEC's route is the December 2020 permit version and starts at the Québec border.
+  The two Long Island cables are approximate (3 and 5 points).
 
-## Step 4: what to know
-- Get most routes from HIFLD. Its service responds, but was last edited in
-  September 2023.
-- NECEC: try OpenStreetMap first (its query servers were down on December 15). If it
-  isn't there, trace the route from the Maine permit maps and label it approximate.
-- Check the result in QGIS or geojson.io.
+## Step 5: what to know
+- Limits come from ISO-NE's Total Transfer Capability report, one CSV per day:
+  https://www.iso-ne.com/transform/csv/totaltransfercapability?start=20260125
+  It needs the same cookies as the flow files, and January 2026 is available.
+- NECEC's import limit is 1,250 MW, which explains the 1,236 MW hour.
+- On the days checked, NECEC's export limit was 0 and Highgate's was 0-100, so Phase II
+  is the main way to send power to Québec (export limit 1,200 MW).
+- Limits can be 0 (Northport on December 15), so handle that before calculating a %.
 
 ## Open questions
-- Line capacities: no official limits table found yet; needed by step 5. NECEC is
-  rated 1,200 MW but reached 1,236 in one hour, so the map must handle over 100%.
 - ISO-NE's terms for automated use of the public CSVs: not checked yet.
 
 ## To do (David)
@@ -65,4 +68,4 @@ Steps 1-3 of 10 are done and pushed to GitHub (private repo). There is no map ye
 - [ ] Make the repo public by step 6.
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md and start step 4."
+Open Claude Code in this folder and say: "Read NOTES.md and start step 5."
