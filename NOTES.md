@@ -66,13 +66,17 @@ shows one hour at a time.
 - Flows are over the posted limit in 35 of about 56,000 readings, so over 100% is possible.
 
 ## Open questions
-- ISO-NE's terms for automated use of the public CSVs: not checked yet.
+- Permission to republish ISO-NE's data: NOT settled. Their terms
+  (https://www.iso-ne.com/legal-privacy) say content, including data, is copyrighted and
+  that "any duplication of the Content or non-personal use may violate copyright". Ask
+  info@iso-ne.com, and keep the repo private until they answer.
 
 ## To do (David)
 - [ ] Get a free EIA key: https://www.eia.gov/opendata/register.php
       Set it as the `EIA_API_KEY` environment variable; never save it in the repo.
 - [ ] Request an ISO-NE web services account, as a backup if the CSVs stop working.
-- [ ] Make the repo public by step 6.
+- [ ] Email ISO-NE about republishing their data.
+- [ ] After they agree, make the repo public (step 6).
 
 ## To resume
 Open Claude Code in this folder and say: "Read NOTES.md and start step 6."
