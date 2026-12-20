@@ -1,10 +1,10 @@
 # Project notes
 
-Last updated: December 16, 2026. Project rules and data sources are in `CLAUDE.md`.
+Last updated: December 20, 2026. Project rules and data sources are in `CLAUDE.md`.
 
 ## Where we are
-Steps 1-5 and 8-10 are done and pushed to GitHub (private repo). The map runs locally,
-with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's permission.
+Steps 1-5 and 8-10 are done. Step 6 is ready: make the repo public, set Pages to
+"GitHub Actions", then run the "Publish site" workflow. Step 7 comes after that.
 
 | Step | What | Status |
 |---|---|---|
@@ -13,8 +13,8 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
 | 3 | Backfill flows since January 16, add temperatures, compare with EIA | Done, except the full New Brunswick check |
 | 4 | Build the seven line routes (`site/data/lines.geojson`) | Done: 14 lines, since New York has seven AC ties and New Brunswick two |
 | 5 | Static map: width = MW, color = import/export, % of capacity | Done |
-| 6 | Publish to GitHub Pages | Waiting for ISO-NE's reply. Repo must be public (free plan) |
-| 7 | Scheduled updates about every 30 minutes, with stale data labeled | |
+| 6 | Publish to GitHub Pages | Workflow added. Needs a public repo and Pages turned on |
+| 7 | Scheduled updates about every 30 minutes, with stale data labeled | **Next** |
 | 8 | Headline number and time scrubber with temperature | Done |
 | 9 | Flow animation | Done |
 | 10 | Polish: phone layout, colorblind-safe colors, README | Done. Firefox, Safari and a real phone are untested |
@@ -72,17 +72,14 @@ with a headline number, a timeline and moving arrows. Step 6 waits for ISO-NE's 
 - Flows are over the posted limit in 35 of about 56,000 readings, so over 100% is possible.
 
 ## Open questions
-- Permission to republish ISO-NE's data: NOT settled. Their terms
-  (https://www.iso-ne.com/legal-privacy) say content, including data, is copyrighted and
-  that "any duplication of the Content or non-personal use may violate copyright". Ask
-  info@iso-ne.com, and keep the repo private until they answer.
+- None right now. (Republishing ISO-NE's data: David asked an ISO-NE employee in December
+  2026, who said this use is fine. The site is free and credits ISO New England.)
 
 ## To do (David)
 - [ ] Get a free EIA key: https://www.eia.gov/opendata/register.php
       Set it as the `EIA_API_KEY` environment variable; never save it in the repo.
 - [ ] Request an ISO-NE web services account, as a backup if the CSVs stop working.
-- [ ] Email ISO-NE about republishing their data.
-- [ ] After they agree, make the repo public (step 6).
+- [ ] Make the repo public and turn on Pages (step 6).
 
 ## To resume
-Open Claude Code in this folder and say: "Read NOTES.md. ISO-NE replied, and they said..."
+Open Claude Code in this folder and say: "Read NOTES.md and start step 7."

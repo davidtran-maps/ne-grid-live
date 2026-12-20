@@ -2,6 +2,8 @@
 
 A map of the electricity moving between New England and its neighbors, hour by hour.
 
+**[Open the map](https://davidtran-maps.github.io/ne-grid-live/)**
+
 ![The map at noon on January 25, 2026. Phase II is orange and carrying 551 MW out to Québec, while NECEC is gray and idle.](docs/screenshot.png)
 
 *Noon on January 25, 2026, during a winter storm. New England is sending power to Québec.*
