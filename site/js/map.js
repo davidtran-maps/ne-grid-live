@@ -40,6 +40,9 @@ export async function createMap(container, routes, interfaces) {
         ? { top: 282, right: 10, bottom: 242, left: 10 }
         : { top: 30, right: 30, bottom: 240, left: 320 },
     },
+    // When the map is embedded in another page (like the portfolio), scrolling
+    // should scroll that page. Zooming then needs Ctrl+scroll or two fingers.
+    cooperativeGestures: window.self !== window.top,
     attributionControl: {
       compact: phone, // on phones, the credits fold into a small button
       customAttribution: "Lines: HIFLD, MaineGIS, © OpenStreetMap contributors | Data: ISO New England",
